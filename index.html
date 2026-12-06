@@ -1,0 +1,359 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE UNKNOWN FILES</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;800&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#05080d;
+color:#d8e1e9;
+font-family:'Share Tech Mono',monospace;
+min-height:100vh;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+background:repeating-linear-gradient(
+transparent 0px,
+rgba(255,255,255,.018) 1px,
+transparent 3px
+);
+pointer-events:none;
+z-index:5;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:35px 20px;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #263a49;
+padding-bottom:20px;
+}
+
+.logo{
+font-family:Orbitron;
+color:#00e5ff;
+letter-spacing:4px;
+font-size:20px;
+}
+
+.status{color:#00ff91}
+
+h1{
+font-family:Orbitron;
+font-size:clamp(30px,6vw,55px);
+color:#fff;
+text-align:center;
+margin-top:80px;
+text-shadow:0 0 25px #00e5ff66;
+}
+
+.subtitle{
+text-align:center;
+color:#718a9c;
+letter-spacing:4px;
+}
+
+.panel{
+border:1px solid #263d4b;
+background:#09121bcc;
+padding:25px;
+margin-top:30px;
+box-shadow:0 0 30px #00d9ff0a;
+}
+
+button{
+background:#07151e;
+color:#00e5ff;
+border:1px solid #00a9c7;
+padding:14px 22px;
+font-family:inherit;
+cursor:pointer;
+transition:.3s;
+margin:6px;
+}
+
+button:hover{
+background:#00cce8;
+color:#001015;
+box-shadow:0 0 20px #00e5ff66;
+}
+
+input{
+background:#02080d;
+border:1px solid #31505e;
+padding:14px;
+color:white;
+font-family:inherit;
+width:100%;
+margin:10px 0;
+outline:none;
+}
+
+input:focus{border-color:#00e5ff}
+
+.hidden{display:none!important}
+
+.red{color:#ff465d}
+.cyan{color:#00e5ff}
+.green{color:#00ff91}
+
+.big{
+font-family:Orbitron;
+font-size:24px;
+}
+
+.evidence{
+border-left:3px solid #00e5ff;
+padding:15px;
+margin:15px 0;
+background:#0c1922;
+}
+
+.choice{
+display:block;
+width:100%;
+text-align:left;
+margin:10px 0;
+}
+
+#timer{
+font-size:20px;
+color:#ff465d;
+}
+
+footer{
+text-align:center;
+color:#405666;
+margin-top:60px;
+font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<div class="logo">U.F / SYSTEM</div>
+<div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<section id="intro">
+<h1>UNKNOWN FILES</h1>
+<p class="subtitle">CLASSIFIED INVESTIGATION DATABASE</p>
+
+<div class="panel">
+<p class="red">⚠ CONFIDENTIAL INFORMATION</p>
+<p>
+A mysterious disappearance has been reported.
+An individual named Alex Morgan disappeared
+three days ago.
+</p>
+<p>
+Your mission is to investigate the case,
+analyze the evidence and discover the truth.
+</p>
+<p class="green">AGENT STATUS: UNREGISTERED</p>
+<input id="agent" placeholder="ENTER YOUR AGENT CODENAME">
+<button onclick="start()">INITIALIZE INVESTIGATION →</button>
+</div>
+</section>
+
+<section id="game" class="hidden">
+
+<div class="panel">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+<span class="cyan" id="agentName"></span>
+<span id="timer">10:00</span>
+</div>
+</div>
+
+<div class="panel" id="story">
+<h2 class="cyan">CASE #001 — THE LAST SIGNAL</h2>
+<p>
+Alex Morgan was last seen in an abandoned research
+facility. The security system recorded three unusual
+events before the disappearance.
+</p>
+<p class="red">Your investigation begins now.</p>
+<button onclick="showEvidence()">ACCESS EVIDENCE</button>
+</div>
+
+<div class="panel hidden" id="evidence">
+<h2 class="cyan">EVIDENCE DATABASE</h2>
+
+<div class="evidence">
+<b>FILE 01 — SECURITY LOG</b>
+<p>02:13 AM — A door was opened using an unknown access card.</p>
+</div>
+
+<div class="evidence">
+<b>FILE 02 — PERSONAL NOTE</b>
+<p>"The answer is hidden where time stops."</p>
+</div>
+
+<div class="evidence">
+<b>FILE 03 — AUDIO TRANSCRIPT</b>
+<p>"I was here before you. Look at the clock."</p>
+</div>
+
+<button onclick="showPuzzle()">ANALYZE THE CLUES →</button>
+</div>
+
+<div class="panel hidden" id="puzzle">
+<h2 class="cyan">PUZZLE 01</h2>
+<p>
+A clock stopped at 2:13.
+The security log also recorded 02:13 AM.
+What should you investigate first?
+</p>
+
+<button class="choice" onclick="answer(false)">
+A — The main entrance
+</button>
+
+<button class="choice" onclick="answer(true)">
+B — The clock and its surroundings
+</button>
+
+<button class="choice" onclick="answer(false)">
+C — The parking area
+</button>
+
+<p id="feedback"></p>
+</div>
+
+<div class="panel hidden" id="final">
+<h2 class="cyan">FINAL INVESTIGATION</h2>
+<p>
+You discovered a hidden message inside the clock:
+</p>
+
+<div class="evidence big" style="text-align:center">
+N E V E R  T R U S T  T H E  L O G S
+</div>
+
+<p>
+The security logs were manipulated.
+Someone wanted investigators to follow
+a false trail.
+</p>
+
+<p>Who do you suspect?</p>
+
+<button class="choice" onclick="finish('The security administrator')">
+THE SECURITY ADMINISTRATOR
+</button>
+
+<button class="choice" onclick="finish('The night guard')">
+THE NIGHT GUARD
+</button>
+
+<button class="choice" onclick="finish('Unknown identity')">
+UNKNOWN IDENTITY
+</button>
+</div>
+
+<div class="panel hidden" id="result">
+<h1 class="cyan">CASE CLOSED</h1>
+<p id="resultText"></p>
+<p id="score" class="big green"></p>
+<button onclick="location.reload()">RESTART INVESTIGATION</button>
+</div>
+
+</section>
+
+<footer>
+UNKNOWN FILES © 2026 — ALL RIGHTS RESERVED<br>
+THIS IS A FICTIONAL INVESTIGATION SIMULATION
+</footer>
+
+</div>
+
+<script>
+let seconds=600;
+let points=0;
+let solved=false;
+
+function start(){
+let name=document.getElementById("agent").value.trim();
+
+if(!name){
+alert("AGENT CODENAME REQUIRED");
+return;
+}
+
+document.getElementById("intro").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+document.getElementById("agentName").innerText="AGENT: "+name;
+
+setInterval(()=>{
+if(seconds>0){
+seconds--;
+let m=Math.floor(seconds/60);
+let s=seconds%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+},1000);
+}
+
+function showEvidence(){
+document.getElementById("evidence").classList.remove("hidden");
+}
+
+function showPuzzle(){
+document.getElementById("puzzle").classList.remove("hidden");
+}
+
+function answer(correct){
+let feedback=document.getElementById("feedback");
+
+if(correct){
+if(!solved){
+points+=50;
+solved=true;
+}
+feedback.innerHTML="<span class='green'>CORRECT! A hidden clue has been discovered.</span>";
+document.getElementById("final").classList.remove("hidden");
+}else{
+feedback.innerHTML="<span class='red'>INCORRECT. Analyze the evidence again.</span>";
+}
+}
+
+function finish(suspect){
+document.getElementById("result").classList.remove("hidden");
+
+document.getElementById("resultText").innerHTML=
+"Agent "+document.getElementById("agentName").innerText.split(": ")[1]+
+", your final suspect is: <span class='cyan'>"+suspect+"</span>.";
+
+document.getElementById("score").innerText=
+"INVESTIGATION SCORE: "+points+"/100";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth"
+});
+}
+</script>
+
+</body>
+</html>
+```
