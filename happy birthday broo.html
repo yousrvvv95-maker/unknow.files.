@@ -1,0 +1,559 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marouane's Secret Birthday 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+    radial-gradient(circle at 20% 20%, #245b94, transparent 45%),
+    radial-gradient(circle at 80% 80%, #164d83, transparent 45%),
+    linear-gradient(135deg,#06152c,#102e54,#07182f);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .2; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1.3);}
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    width: 100%;
+    max-width: 620px;
+    padding: 50px 30px;
+    text-align: center;
+    background: rgba(190,220,255,.08);
+    border: 1px solid rgba(190,220,255,.25);
+    border-radius: 35px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 80px #0005;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(35px,8vw,52px);
+    color: #b9ddff;
+    text-shadow: 0 0 25px #69baff;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    color: #d5eaff;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.small-title {
+    letter-spacing: 5px;
+    color: #9dcfff;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+/* LOCKED SCREEN */
+
+#locked {
+    display: none;
+}
+
+.lock {
+    font-size: 85px;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 35px 0;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: rgba(120,190,255,.15);
+    border: 1px solid #8ecbff;
+    border-radius: 15px;
+    padding: 15px 10px;
+    min-width: 75px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 25px;
+    color: #b9ddff;
+    font-weight: bold;
+}
+
+.time-box small {
+    font-size: 10px;
+    color: #cce8ff;
+}
+
+/* WELCOME SCREEN */
+
+.portal {
+    width: 180px;
+    height: 180px;
+    margin: 45px auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: radial-gradient(circle,#397ab7,#102b50);
+    border: 2px solid #9ed7ff;
+    box-shadow: 0 0 35px #62baff;
+    animation: pulse 3s infinite;
+    transition: .4s;
+}
+
+.portal:hover {
+    transform: scale(1.1);
+}
+
+.portal span {
+    font-size: 75px;
+}
+
+@keyframes pulse {
+    50% {box-shadow: 0 0 65px #62baff;}
+}
+
+/* BIRTHDAY SCREEN */
+
+#birthday {
+    display: none;
+}
+
+.name {
+    font-family: 'Pacifico', cursive;
+    font-size: 45px;
+    color: #8ecbff;
+    margin: 15px;
+    text-shadow: 0 0 20px #58aaff;
+}
+
+.trophy {
+    font-size: 95px;
+    margin: 25px;
+    animation: bounce 2s infinite;
+}
+
+.cake {
+    font-size: 85px;
+    margin: 25px;
+}
+
+@keyframes bounce {
+    50% {transform: translateY(-15px);}
+}
+
+.badge {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: #397ab755;
+    border: 1px solid #9ed7ff;
+    color: #c9e8ff;
+    margin: 20px 0;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.message {
+    color: #e0efff;
+    font-size: 15px;
+    line-height: 2.3;
+    margin-top: 20px;
+}
+
+.highlight {
+    color: #8ecbff;
+    font-weight: 600;
+}
+
+button {
+    background: linear-gradient(90deg,#3c8dc8,#80c5ff);
+    color: #07182f;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 40px;
+    margin-top: 35px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #80c5ff;
+}
+
+#finalMessage {
+    display: none;
+    margin-top: 30px;
+    color: #b9ddff;
+    line-height: 2;
+    animation: appear 1s ease;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #9dcfff;
+    font-family: 'Pacifico', cursive;
+    font-size: 23px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- LOCKED PAGE -->
+
+<section class="screen" id="locked">
+
+<div class="card">
+
+    <div class="lock">🔒</div>
+
+    <h1>Not So Fast, Marouane!</h1>
+
+    <p class="subtitle">
+        Your birthday surprise is still locked...
+        <br><br>
+        Someone has prepared something special for you.
+        <br><br>
+        Come back on December 8! 💙
+    </p>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+
+    </div>
+
+    <p style="color:#9dcfff;">
+        ✦ ACCESS GRANTED ON DECEMBER 8 ✦
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- WELCOME PAGE -->
+
+<section class="screen" id="welcome">
+
+<div class="card">
+
+    <div class="small-title">
+        A CONFIDENTIAL ANNOUNCEMENT
+    </div>
+
+    <h1>Hey, Marouane! ✨</h1>
+
+    <p class="subtitle">
+        We've reviewed your application...
+        <br><br>
+        And there's something you need to know.
+    </p>
+
+    <div class="portal" onclick="openResult()">
+        <span>🌌</span>
+    </div>
+
+    <p class="subtitle">
+        Tap to reveal your results.
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- BIRTHDAY PAGE -->
+
+<section class="screen" id="birthday">
+
+<div class="card">
+
+    <div class="small-title">
+        OFFICIAL ANNOUNCEMENT
+    </div>
+
+    <div class="trophy">🏆</div>
+
+    <h1>Congratulations!</h1>
+
+    <div class="name">Marouane</div>
+
+    <div class="badge">
+        APPLICATION STATUS: APPROVED ✓
+    </div>
+
+    <h2 style="font-size:21px;color:#b9ddff;margin:20px 0;">
+        Congratulations! You've qualified with us for another year! 🎉
+    </h2>
+
+    <div class="cake">🎂</div>
+
+    <div class="message">
+
+        Your application has been successfully accepted!
+
+        <br><br>
+
+        Another year, another adventure,
+        another chance to create unforgettable memories.
+
+        <br><br>
+
+        We hope you're ready for more laughter,
+        unexpected adventures and countless ridiculous moments.
+
+        <br><br>
+
+        Your membership has officially been renewed.
+        Unfortunately, there is no cancellation button. 😂
+
+        <br><br>
+
+        May this new chapter bring you happiness,
+        success, exciting opportunities and everything
+        you've been wishing for.
+
+        <br><br>
+
+        Keep being yourself, keep shining,
+        and never stop making memories!
+
+    </div>
+
+    <button onclick="showFinal()">
+        WAIT... THERE'S MORE? 👀
+    </button>
+
+    <div id="finalMessage">
+
+        <h2 style="font-family:Pacifico;color:#8ecbff;">
+            One Last Thing...
+        </h2>
+
+        <p>
+            Thanks for being part of the story.
+            <br>
+            Here's to another year of chaos,
+            laughter and great memories!
+            <br><br>
+            <strong>WELCOME BACK, MAROUANE! 💙</strong>
+        </p>
+
+        <div style="font-size:45px;margin-top:20px;">
+            🎊 ⭐ 🎉
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Happy Birthday! ✦
+    </div>
+
+</div>
+
+</section>
+
+
+<script>
+
+// CREATE STARS
+
+const sky = document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+
+    let star = document.createElement("span");
+
+    star.className="star";
+    star.innerHTML="✦";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.fontSize=(6+Math.random()*15)+"px";
+    star.style.animationDelay=Math.random()*3+"s";
+
+    sky.appendChild(star);
+}
+
+
+// BIRTHDAY DATE: DECEMBER 8, 2026
+
+const targetDate = new Date(2026, 11, 8, 0, 0, 0);
+
+function checkDate(){
+
+    const now = new Date();
+    const difference = targetDate - now;
+
+    if(difference > 0){
+
+        document.getElementById("locked").style.display="flex";
+        document.getElementById("welcome").style.display="none";
+        document.getElementById("birthday").style.display="none";
+
+        document.getElementById("days").textContent =
+        Math.floor(difference/86400000);
+
+        document.getElementById("hours").textContent =
+        Math.floor((difference%86400000)/3600000);
+
+        document.getElementById("minutes").textContent =
+        Math.floor((difference%3600000)/60000);
+
+        document.getElementById("seconds").textContent =
+        Math.floor((difference%60000)/1000);
+
+    } else {
+
+        document.getElementById("locked").style.display="none";
+        document.getElementById("welcome").style.display="flex";
+
+    }
+}
+
+checkDate();
+
+const timer = setInterval(checkDate,1000);
+
+
+// OPEN RESULT
+
+function openResult(){
+
+    if(new Date() < targetDate) return;
+
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("birthday").style.display="flex";
+
+    window.scrollTo(0,0);
+
+    celebration();
+}
+
+
+// CELEBRATION
+
+function celebration(){
+
+    const emojis=["💙","✨","🎉","⭐","🎊","🎂"];
+
+    for(let i=0;i<60;i++){
+
+        let item=document.createElement("div");
+
+        item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+        item.style.position="fixed";
+        item.style.left=Math.random()*100+"vw";
+        item.style.top="-30px";
+        item.style.fontSize="25px";
+        item.style.zIndex="20";
+        item.style.pointerEvents="none";
+
+        document.body.appendChild(item);
+
+        let duration=3000+Math.random()*3000;
+
+        item.animate([
+            {transform:"translateY(0)",opacity:1},
+            {transform:`translateY(${innerHeight+100}px) rotate(720deg)`,opacity:0}
+        ],{
+            duration:duration,
+            easing:"ease-in"
+        });
+
+        setTimeout(()=>item.remove(),duration);
+    }
+}
+
+
+// FINAL MESSAGE
+
+function showFinal(){
+
+    document.getElementById("finalMessage").style.display="block";
+
+    celebration();
+
+}
+
+</script>
+
+</body>
+</html>
+```س
